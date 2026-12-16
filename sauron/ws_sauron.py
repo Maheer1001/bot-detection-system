@@ -4,6 +4,10 @@ import websockets
 import json
 import os
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 LISTEN_PORT = int(os.getenv("LISTEN_PORT", "26141"))
 
 API_BASE = os.getenv("API_BASE", "http://127.0.0.1:5000")

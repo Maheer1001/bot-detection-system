@@ -1,6 +1,9 @@
 import asyncio
 import json
 import os
+
+from dotenv import load_dotenv
+
 from request import handler
 
 
@@ -19,7 +22,8 @@ async def main(config):
         await server.serve_forever()
 
 if __name__ == "__main__":
-    config_path = os.getenv("GUARD_CONFIG", "config.json")
+    load_dotenv()
+    config_path = os.getenv("GUARD_CONFIG") or "config.json"
     with open(config_path, "r", encoding="utf-8") as file:
         config = json.loads(file.read())
     config["database"]["url"] = os.getenv("BACKEND_URL") or config["database"]["url"]

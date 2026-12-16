@@ -2,7 +2,8 @@
 
 > **Group project.** Built by a team for a University of Southampton COMP3226
 > group project (2025–26). This repo starts from the code as submitted; every
-> setting, address and secret is read from the environment (see `.env.example`).
+> setting, address and secret is read from the environment (see
+> [Configuration](#configuration)).
 
 Detects bots and AI agents from how a visitor behaves (mouse movement,
 keystrokes, browsing), and challenges suspicious visitors with a captcha.
@@ -17,13 +18,46 @@ keystrokes, browsing), and challenges suspicious visitors with a captcha.
 | `website_guard/` | Guard reverse proxy: sends unverified visitors to the captcha and injects the scanner into pages | [website_guard/README.md](website_guard/README.md) |
 | `sauron/` | The scanner (`scanner.js`), its websocket server (`ws_sauron.py`) and the Sauron browser extension | [sauron/README.md](sauron/README.md) |
 
+## Configuration
+
+Nothing is hard-coded: every setting, address and secret comes from one `.env`
+file at the repository root, which every part (backend, website guard,
+`ws_sauron`, the frontend's dev server and build, and the scripts) loads.
+Variables already set in the shell take precedence over it.
+
+```bash
+cp .env.example .env            # Windows: copy .env.example .env
+```
+
+[`.env.example`](.env.example) lists every setting, grouped by part, and marks
+each one:
+
+| Mark | Meaning |
+| --- | --- |
+| `[required]` | That part does not work without it |
+| `[production]` | Not needed to try it locally, but set it for any real deployment: the default is a local address or an unsigned, insecure mode |
+| `[optional]` | Has a sensible default; leave it blank to keep that |
+
+- **To try it locally**, only the database settings (`DBHOST`, `DBNAME`,
+  `DBUSER`, `DBPASSWORD`, `SSLMODE`) are needed. Everything else defaults to
+  local addresses, and the parts log a warning for each secret left unset.
+- **For a deployment**, also set `GUARD_SESSION_SECRET`, `GUARD_SHARED_SECRET`
+  and `CAPTCHA_COOKIE_SECRET` (each shared by the parts that need it, so set
+  once), `RETURN_URL`, and the addresses `BACKEND_URL`, `CAPTCHA_URL`,
+  `API_BASE` and `SCANNER_WS_URL`. Generate each secret with
+  `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+- **Only for specific jobs**: `E2E_ORIGIN_DIR` (the local end-to-end script),
+  `BOUN_DIR` and `KEYSTROKE_DYNAMICS_DIR` (importing the public datasets), and
+  `DATA_COLLECTION_SECRET` (a local relay collecting labelled data).
+
+`.env` is gitignored; never commit real values.
 
 ## Getting started
 
 Each part is set up separately. See its README:
 
 - **Backend**: [backend/README.md](backend/README.md) covers Python setup
-  (including Node inside the venv with `nodeenv`), requirements, the `.env`
+  (including Node inside the venv with `nodeenv`), requirements, the
   database settings, running the API, the API docs, the captcha (how it
   works, its settings and endpoints), tests and the machine-learning code.
 - **Captcha frontend**: [react_frontend/README.md](react_frontend/README.md)

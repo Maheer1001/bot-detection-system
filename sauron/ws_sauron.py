@@ -4,11 +4,15 @@ import websockets
 import json
 import os
 
-LISTEN_PORT = int(os.getenv("LISTEN_PORT", "26141"))
+from dotenv import load_dotenv
 
-API_BASE = os.getenv("API_BASE", "http://127.0.0.1:5000")
-API_TIMEOUT = int(os.getenv("API_TIMEOUT", "120"))
-EVENTS_PER_SCORE = int(os.getenv("EVENTS_PER_SCORE", "128"))
+load_dotenv()
+
+LISTEN_PORT = int(os.getenv("LISTEN_PORT") or "26141")
+
+API_BASE = os.getenv("API_BASE") or "http://127.0.0.1:5000"
+API_TIMEOUT = int(os.getenv("API_TIMEOUT") or "120")
+EVENTS_PER_SCORE = int(os.getenv("EVENTS_PER_SCORE") or "128")
 COLLECTING_LABELLED_DATA = bool(os.getenv("DATA_COLLECTION_SECRET"))
 LISTEN_HOST = "127.0.0.1" if COLLECTING_LABELLED_DATA else "0.0.0.0"
 

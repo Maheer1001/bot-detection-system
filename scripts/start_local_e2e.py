@@ -17,8 +17,11 @@ import sys
 import time
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ORIGIN_DIR = os.getenv("E2E_ORIGIN_DIR")
+load_dotenv(PROJECT_ROOT / ".env")
+DEFAULT_ORIGIN_DIR = os.getenv("E2E_ORIGIN_DIR") or None
 
 
 def pick_python() -> str:

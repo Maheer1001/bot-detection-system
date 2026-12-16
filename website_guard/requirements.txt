@@ -10,5 +10,6 @@ packaging==26.3
 pluggy==1.7.0
 pygments==2.21.0
 pytest==9.2.0
+python-dotenv==1.2.4
 typing-extensions==4.16.0
 websockets==17.4

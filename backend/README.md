@@ -84,8 +84,10 @@ environment. Keep `backend/.venv` for backend packages only.
 After installing something new, run `uv pip freeze > requirements.txt` (uv) or
 `pip freeze > requirements.txt` (venv + pip) here with this environment active.
 
-The database connection is read from a `.env` file in `backend/` (gitignored).
-Copy [.env.example](.env.example) to `.env` and fill in your database details:
+The database connection is read from the `.env` file at the repository root
+(gitignored), which every part shares. From the root, copy
+[.env.example](../.env.example) to `.env` and fill in your database details
+(see [Configuration](../README.md#configuration)):
 
 ```bash
 cp .env.example .env            # Windows: copy .env.example .env
@@ -284,7 +286,8 @@ test compares the two on hundreds of random answers:
 
 ### Captcha settings
 
-Environment variables only; no secret is kept in a file.
+Set in the root `.env` (see [Configuration](../README.md#configuration)) or
+in the environment, which takes precedence.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
@@ -399,7 +402,7 @@ movement and one for keystrokes, trained on labelled human and bot sessions.
   and gap times and the kind of key), trains both networks and saves
   `artifacts/mouse.pt`, `artifacts/keystroke.pt` and `artifacts/scalers.json`.
   Run it from this folder with `python -m machinelearning.train`, with the
-  database in `.env`.
+  database in the root `.env`.
 - `machinelearning/classifier.py`: loads the saved models at startup.
   `score_capture` averages the two networks over a capture's windows into
   `p_human`, picks a tier from it (`0.75` and above trusted, then easy from

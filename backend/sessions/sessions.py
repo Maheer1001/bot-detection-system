@@ -6,6 +6,7 @@ from flask_smorest import abort
 from flask import request, current_app
 from datetime import datetime, timezone
 from machinelearning.classifier import score_capture
+from captcha.guard_session import as_guard_session_id
 from uuid import uuid4
 import os
 import hmac
@@ -111,8 +112,8 @@ class StartSession(MethodView):
         require_relay_secret()
         meta = request.get_json(silent=True) or {}
         capture_id = create_capture(meta)
-        guard_session_id = meta.get("guard_session_id")
-        if isinstance(guard_session_id, str) and guard_session_id:
+        guard_session_id = as_guard_session_id(meta.get("guard_session_id"), os.getenv("GUARD_SESSION_SECRET") or None)
+        if guard_session_id is not None:
             link_capture_to_guard_session(capture_id, guard_session_id)
         return {
             "session_id": capture_id,

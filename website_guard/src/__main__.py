@@ -23,7 +23,7 @@ async def main(config):
 
 if __name__ == "__main__":
     load_dotenv()
-    config_path = os.getenv("GUARD_CONFIG", "config.json")
+    config_path = os.getenv("GUARD_CONFIG") or "config.json"
     with open(config_path, "r", encoding="utf-8") as file:
         config = json.loads(file.read())
     config["database"]["url"] = os.getenv("BACKEND_URL") or config["database"]["url"]

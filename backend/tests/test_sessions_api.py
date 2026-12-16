@@ -9,6 +9,8 @@ from flask_smorest import Api
 
 CAPTURE_ID = "5b0f6c3e-2a4d-4a8e-9a51-3c1f2b7d9e10"
 GUARD_SESSION_ID = "0039511d-ce7c-4aff-b73d-7e9845f7e590"
+RELAY_SECRET = "relay-secret-for-tests-0123456789abcdef"
+EVENT = {"event_type": "mousemove", "timestamp": "2026-01-01T00:00:00Z", "data": {"x": 1, "y": 2}}
 
 
 class FakeDb:
@@ -75,3 +77,24 @@ def test_a_capture_started_with_a_guard_session_id_is_linked_to_it(client, datab
 def test_a_capture_without_a_guard_session_id_is_not_linked(client, database, meta):
     assert client.post("/sessions/", json=meta).status_code == 201
     assert not [call for call in database.calls if call[0] == "link_capture_to_guard_session"]
+
+
+@pytest.mark.parametrize("headers", [{}, {"X-Guard-Secret": "wrong"}])
+def test_starting_a_capture_needs_the_relay_secret_when_it_is_set(client, database, monkeypatch, headers):
+    monkeypatch.setenv("GUARD_SHARED_SECRET", RELAY_SECRET)
+    assert client.post("/sessions/", json={}, headers=headers).status_code == 403
+    assert database.calls == []
+
+
+@pytest.mark.parametrize("headers", [{}, {"X-Guard-Secret": "wrong"}])
+def test_posting_events_needs_the_relay_secret_when_it_is_set(client, database, monkeypatch, headers):
+    monkeypatch.setenv("GUARD_SHARED_SECRET", RELAY_SECRET)
+    assert client.post(f"/sessions/{CAPTURE_ID}/events", json=EVENT, headers=headers).status_code == 403
+    assert database.calls == []
+
+
+def test_the_relay_with_the_secret_can_start_a_capture_and_post_events(client, database, monkeypatch):
+    monkeypatch.setenv("GUARD_SHARED_SECRET", RELAY_SECRET)
+    headers = {"X-Guard-Secret": RELAY_SECRET}
+    assert client.post("/sessions/", json={}, headers=headers).status_code == 201
+    assert client.post(f"/sessions/{CAPTURE_ID}/events", json=EVENT, headers=headers).status_code == 202

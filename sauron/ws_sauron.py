@@ -12,8 +12,14 @@ EVENTS_PER_SCORE = int(os.getenv("EVENTS_PER_SCORE", "128"))
 
 
 def relay_headers():
+    headers = {}
     secret = os.getenv("GUARD_SHARED_SECRET")
-    return {"X-Guard-Secret": secret} if secret else {}
+    if secret:
+        headers["X-Guard-Secret"] = secret
+    collection_secret = os.getenv("DATA_COLLECTION_SECRET")
+    if collection_secret:
+        headers["X-Data-Collection-Secret"] = collection_secret
+    return headers
 
 
 async def score(client, session_id):

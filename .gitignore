@@ -10,3 +10,5 @@ __pycache__/
 .azure
 
 backend/tests/test_merge_datasets.py
+
+scripts/demo_gif/frames/

@@ -161,6 +161,30 @@ Each part is set up separately. See its README:
   scanner, setting up and running the websocket server and its tests, and
   loading the Sauron extension in Firefox.
 
+## Tests
+
+Each suite runs on its own, with that folder's environment active:
+
+| Part | Command | Tests |
+| --- | --- | --- |
+| Backend | `cd backend && python -m pytest tests` | 159 |
+| Website guard | `cd website_guard && python -m pytest tests` | 8 |
+| ws_sauron | `cd sauron && python -m pytest tests` | 5 |
+| Picture helper | `cd captcha_generator && npm test` | 7 |
+| Frontend | `cd react_frontend && npm run lint && npm run build` | type check and lint |
+
+None of them needs a database or network. A few backend tests run the real
+picture helper and are skipped when `captcha_generator/node_modules` is
+missing.
+
+## Demo GIF
+
+[`scripts/demo_gif/`](scripts/demo_gif) rebuilds `media/demo.gif`: with the
+frontend's dev server running, `record.py` solves each puzzle type on the
+local-mode test bench in a headless browser, and `compose.py` adds the
+captions and slides. It needs `pip install -r scripts/demo_gif/requirements.txt`
+and `python -m playwright install chromium`.
+
 ## Python environments
 
 Each Python folder (`backend/`, `website_guard/`, `sauron/`) has its own

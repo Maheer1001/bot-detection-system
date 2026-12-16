@@ -7,8 +7,12 @@ import pytest
 from flask import Flask
 from flask_smorest import Api
 
+from captcha.guard_session import sign_guard_session_id
+
 CAPTURE_ID = "5b0f6c3e-2a4d-4a8e-9a51-3c1f2b7d9e10"
 GUARD_SESSION_ID = "0039511d-ce7c-4aff-b73d-7e9845f7e590"
+GUARD_SECRET = "guard-secret-for-tests-0123456789abcdef"
+RAW_GUARD_ID = "0123456789abcdef0123456789abcdef"
 RELAY_SECRET = "relay-secret-for-tests-0123456789abcdef"
 EVENT = {"event_type": "mousemove", "timestamp": "2026-01-01T00:00:00Z", "data": {"x": 1, "y": 2}}
 
@@ -98,3 +102,16 @@ def test_the_relay_with_the_secret_can_start_a_capture_and_post_events(client, d
     headers = {"X-Guard-Secret": RELAY_SECRET}
     assert client.post("/sessions/", json={}, headers=headers).status_code == 201
     assert client.post(f"/sessions/{CAPTURE_ID}/events", json=EVENT, headers=headers).status_code == 202
+
+
+def test_with_a_guard_secret_an_unsigned_guard_session_id_is_not_linked(client, database, monkeypatch):
+    monkeypatch.setenv("GUARD_SESSION_SECRET", GUARD_SECRET)
+    assert client.post("/sessions/", json={"guard_session_id": GUARD_SESSION_ID}).status_code == 201
+    assert not [call for call in database.calls if call[0] == "link_capture_to_guard_session"]
+
+
+def test_with_a_guard_secret_a_signed_guard_session_id_is_linked(client, database, monkeypatch):
+    monkeypatch.setenv("GUARD_SESSION_SECRET", GUARD_SECRET)
+    signed_id = sign_guard_session_id(RAW_GUARD_ID, GUARD_SECRET)
+    assert client.post("/sessions/", json={"guard_session_id": signed_id}).status_code == 201
+    assert ("link_capture_to_guard_session", CAPTURE_ID, signed_id) in database.calls

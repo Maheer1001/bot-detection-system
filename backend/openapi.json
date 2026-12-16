@@ -16,6 +16,16 @@
               }
             }
           },
+          "403": {
+            "description": "Invalid guard secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Request body invalid.",
             "content": {
@@ -114,6 +124,16 @@
         "responses": {
           "500": {
             "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid guard secret.",
             "content": {
               "application/json": {
                 "schema": {

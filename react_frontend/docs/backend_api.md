@@ -45,7 +45,8 @@ website guard ──redirect──► Flask backend
    leads to a decision, either back to the site (with a pass cookie) or
    another captcha. The decision follows the bot detection model: an untrusted
    visit gets another captcha, a trusted one (or one the model has not scored
-   yet) goes back to the site.
+   yet) goes back to the site. An unscored visit stays trusted afterwards only
+   if the scanner is capturing it.
 5. A visitor the database already trusts sees a **Continue to the site**
    button instead of a challenge, which posts to `POST /captcha/continue`.
 

@@ -124,8 +124,12 @@ What the running backend needs besides this folder:
   `POST /sessions/{id}/classify` answers `503` and the captcha skips scoring.
 - **Secrets, shared with the other parts.** `CAPTCHA_COOKIE_SECRET` is the
   backend's own. `GUARD_SESSION_SECRET` must match the website guard's.
-  `GUARD_SHARED_SECRET`, when set, must match `ws_sauron`'s: the classify
-  endpoint refuses requests without it in `X-Guard-Secret`.
+  `GUARD_SHARED_SECRET`, when set, must match `ws_sauron`'s: every
+  `/sessions` endpoint (starting a capture, posting events, classifying)
+  refuses requests without it in `X-Guard-Secret`. `DATA_COLLECTION_SECRET` is
+  set only on a relay used to collect labelled data: captures sent with it in
+  `X-Data-Collection-Secret` keep their labels, and every other capture is
+  stored as `source = 'live'` with the labels the visitor sent dropped.
 - **The scanner websocket.** `scanner.js` connects to `SCANNER_WS_URL`
   (by default `ws://localhost:26141`), where `sauron/ws_sauron.py` listens,
   directly or through a Cloudflare tunnel
@@ -375,7 +379,9 @@ visitor through only when the database trusts their session.
   per visitor (for example per IP address) would belong in the guard.
 - A visit the model has not scored, because the scanner sent too little or
   nothing (blocked scripts, no mouse), gets a random tier, and a right answer
-  returns it to the site.
+  returns it to the site with a pass cookie. The guard keeps trusting the visit
+  only when the scanner started a capture for it, which the model can still
+  score and revoke; with no capture at all the visit is not trusted.
 - Without `GUARD_SESSION_SECRET`, guard session ids are only checked for
   shape, so a script can make one up to re-roll its tier. With it, only ids the
   guard signed are accepted. Signing does not stop a visitor sending fake
@@ -388,7 +394,7 @@ Visits are scored by two small 1D convolutional networks, one for mouse
 movement and one for keystrokes, trained on labelled human and bot sessions.
 
 - `machinelearning/train.py`: loads the labelled sessions from the database
-  (human or bot from `Users.author_type`), cuts them into fixed-length windows
+  (human or bot from `Users.author_type`; live captures are left out), cuts them into fixed-length windows
   (mouse: 128 events with a stride of 64, from time and position changes,
   speed, drags and clicks; keystrokes: 64 keys with a stride of 32, from hold
   and gap times and the kind of key), trains both networks and saves

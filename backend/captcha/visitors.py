@@ -38,7 +38,7 @@ class VisitorRecords(Protocol):
         ...
 
     def grant_unscored_trust(self, guard_session_id: str) -> None:
-        """Allow an unscored visitor who solved the captcha through the guard until the model scores them."""
+        """Allow an unscored visitor whose visit the scanner is capturing until the model scores them."""
         ...
 
 
@@ -113,7 +113,7 @@ class DatabaseVisitorRecords:
         return capture_id if isinstance(capture_id, str) and capture_id else None
 
     def grant_unscored_trust(self, guard_session_id: str) -> None:
-        """Mark an unscored root session trusted after a captcha pass so the guard lets the visitor through."""
+        """Mark an unscored root session with a scanner capture trusted after a captcha pass, until it is scored."""
         self._call_or_none(self._db.grant_unscored_trust, guard_session_id)
 
 

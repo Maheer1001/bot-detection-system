@@ -206,7 +206,7 @@ def redirect_after_pass(guard_session_id: str, verdict: Verdict) -> BaseResponse
     next_step = examiner.decide_after_pass(PassDetails(guard_session_id, verdict.tier, verdict.variant, trusted))
     if next_step is NextStep.ANOTHER_CAPTCHA:
         return see_other(captcha_page_for(guard_session_id))
-    if trusted is None and hasattr(examiner.records, "grant_unscored_trust"):
+    if trusted is None and examiner.records.capture_id(guard_session_id) is not None:
         examiner.records.grant_unscored_trust(guard_session_id)
     response = see_other(back_to_site_url(guard_session_id))
     set_pass_cookie(response, guard_session_id, verdict.tier, verdict.variant)

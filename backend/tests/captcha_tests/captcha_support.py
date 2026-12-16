@@ -84,6 +84,7 @@ class FakeVisitorRecords:
         self.stored_uris = dict(stored_uris or {})
         self.captures = dict(captures or {})
         self.links: list[tuple[str, str]] = []
+        self.granted: list[str] = []
 
     def assigned_tier(self, guard_session_id):
         """The tier the test set for the guard session."""
@@ -98,8 +99,8 @@ class FakeVisitorRecords:
         return self.trusts.get(guard_session_id)
 
     def grant_unscored_trust(self, guard_session_id):
-        """No-op for test stand-in."""
-        return None
+        """Record the grant."""
+        self.granted.append(guard_session_id)
 
     def take_stored_uri(self, guard_session_id):
         """The stored URI the test set, removed as it is read."""

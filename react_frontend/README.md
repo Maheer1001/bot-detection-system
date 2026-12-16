@@ -25,7 +25,8 @@ challenge runs in a cross-origin iframe the page cannot observe.
 ## Local and server mode
 
 The page talks to one **challenge source**, chosen at build time by the
-`VITE_CAPTCHA_MODE` environment variable:
+`VITE_CAPTCHA_MODE` setting, read like `CAPTCHA_SERVER_URL` from the root `.env`
+(see [Configuration](../README.md#configuration)) or the shell:
 
 | Mode | Set with | What happens |
 | --- | --- | --- |

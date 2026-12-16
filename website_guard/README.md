@@ -3,9 +3,10 @@
 - Set up this folder's environment: `uv venv` then
   `uv pip install -r requirements.txt` (or venv + pip, see the
   [root README](../README.md#python-environments))
-- Update config to be accurate, or set `BACKEND_URL` and `CAPTCHA_URL` (see
-  Config and the root `.env.example`)
-- Set `GUARD_SESSION_SECRET` (see Config)
+- Fill in the root `.env` (see [Configuration](../README.md#configuration)):
+  `BACKEND_URL` and `CAPTCHA_URL` point the guard at the backend, and
+  `GUARD_SESSION_SECRET` signs its session ids (see Config). The guard loads
+  that `.env` itself; shell variables take precedence
 - While in project/website_guard directory run `python src`. The scanner is
   read from `../sauron/scanner.js`, so keep the repository layout or change
   `scanner.path`

@@ -1,12 +1,75 @@
 # BotBuster
 
+**Tells people from bots by how they move and type, and gives anyone who looks
+automated a captcha as hard as they look suspicious.**
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-179%20passing-16A34A)
+
 > **Group project.** Built by a team for a University of Southampton COMP3226
 > group project (2025–26). This repo starts from the code as submitted; every
 > setting, address and secret is read from the environment (see
 > [Configuration](#configuration)).
 
-Detects bots and AI agents from how a visitor behaves (mouse movement,
-keystrokes, browsing), and challenges suspicious visitors with a captcha.
+<p align="center">
+  <img src="media/demo.gif" alt="How a visit is scored (website guard, scanner, two 1D CNNs, p(human), then trusted, easy, medium or hard), then all six captcha puzzles being solved: jigsaw slider, solve the sum, drag the piece into place, click characters in order, rotate to match and type the text, and finally the re-score after a right answer" width="760"/>
+</p>
+
+## How it works
+
+```mermaid
+flowchart LR
+    V([Visitor]) --> G[Website guard<br/>reverse proxy]
+    G -- injects --> S[Scanner<br/>mouse + keystrokes]
+    S -- websocket --> W[ws_sauron<br/>relay]
+    W --> B[Backend<br/>two 1D CNNs]
+    B -- "p(human) ≥ 0.75" --> OK([Straight through])
+    B -- "below 0.75" --> C[Captcha<br/>easy / medium / hard]
+    C -- right answer, re-scored --> OK
+    C -- still looks like a bot --> C
+```
+
+1. The **website guard** sits in front of a site as a reverse proxy. It
+   injects the **scanner** into every HTML page and sends visitors it cannot
+   vouch for to the captcha.
+2. The scanner streams mouse movement, clicks and keystrokes over a websocket
+   to **ws_sauron**, which relays them to the backend and asks for a score
+   every 128 events.
+3. Two small **1D convolutional networks**, one for mouse movement and one for
+   keystrokes, score the capture in fixed-length windows and average into
+   `p_human`.
+4. `p_human` decides what happens: 0.75 and above is trusted and goes straight
+   through; below that the visitor gets an **Easy** (from 0.55), **Medium**
+   (from 0.30) or **Hard** captcha.
+5. The scanner runs on the captcha page too. After a right answer the backend
+   re-scores the visit from how the puzzle was solved, then sends the visitor
+   back with a signed pass cookie, or gives them another captcha if they still
+   look automated.
+
+## Highlights
+
+- **Behavioural detection.** Mouse windows of 128 events and keystroke windows
+  of 64 keys, built from timing, speed, drags, clicks, hold and gap times.
+  The networks are trained on labelled human and bot sessions, with importers
+  for the public BOUN mouse-dynamics and a free-text keystroke dataset
+  ([backend/README.md](backend/README.md#machine-learning)).
+- **Six puzzle types in three tiers**, two per tier, all drawn by open-source
+  libraries (go-captcha-react, @seepine/captcha, svg-captcha-browser and
+  captcha.gif), with licences listed in
+  [react_frontend/README.md](react_frontend/README.md#open-source-components).
+- **Hard to game.** The server draws each challenge and keeps its answer;
+  every challenge allows 3 tries in 120 seconds and belongs to one guard
+  session; a visitor's tier is kept for 30 minutes so a reload cannot re-roll
+  it; guard session ids and the pass cookie are signed; the backend scores the
+  visit itself instead of trusting the browser.
+- **Tested.** 179 tests: 159 for the backend (including each puzzle's answer
+  check against the picture library's own), 8 for the guard, 5 for ws_sauron
+  and 7 for the picture helper.
 
 ## Repository layout
 

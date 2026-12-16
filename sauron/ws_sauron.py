@@ -11,14 +11,14 @@ API_TIMEOUT = int(os.getenv("API_TIMEOUT", "120"))
 EVENTS_PER_SCORE = int(os.getenv("EVENTS_PER_SCORE", "128"))
 
 
-def classify_headers():
+def relay_headers():
     secret = os.getenv("GUARD_SHARED_SECRET")
     return {"X-Guard-Secret": secret} if secret else {}
 
 
 async def score(client, session_id):
     try:
-        r = await client.post(f"/sessions/{session_id}/classify", headers=classify_headers())
+        r = await client.post(f"/sessions/{session_id}/classify", headers=relay_headers())
         r.raise_for_status()
     except httpx.HTTPError as e:
         print(f"Scoring capture {session_id} failed: {e}")
@@ -33,13 +33,13 @@ async def handler(ws):
                 try:
                     data = json.loads(message)
                     if session_id == None:
-                        r = await client.post("/sessions/", json=data)
+                        r = await client.post("/sessions/", json=data, headers=relay_headers())
                         r.raise_for_status()
                         session_id = r.json()["session_id"]
                         await ws.send('{"success": 1}')
                         continue
 
-                    r = await client.post(f"/sessions/{session_id}/events", json=data)
+                    r = await client.post(f"/sessions/{session_id}/events", json=data, headers=relay_headers())
                     r.raise_for_status()
                     assert r.json()["status"] == "accepted"
                     await ws.send('{"success": 1}')

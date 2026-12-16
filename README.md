@@ -22,18 +22,6 @@ automated a captcha as hard as they look suspicious.**
 
 ## How it works
 
-```mermaid
-flowchart LR
-    V([Visitor]) --> G[Website guard<br/>reverse proxy]
-    G -- injects --> S[Scanner<br/>mouse + keystrokes]
-    S -- websocket --> W[ws_sauron<br/>relay]
-    W --> B[Backend<br/>two 1D CNNs]
-    B -- "p(human) ≥ 0.75" --> OK([Straight through])
-    B -- "below 0.75" --> C[Captcha<br/>easy / medium / hard]
-    C -- right answer, re-scored --> OK
-    C -- still looks like a bot --> C
-```
-
 1. The **website guard** sits in front of a site as a reverse proxy. It
    injects the **scanner** into every HTML page and sends visitors it cannot
    vouch for to the captcha.

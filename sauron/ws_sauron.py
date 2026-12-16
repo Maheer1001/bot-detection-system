@@ -9,6 +9,8 @@ LISTEN_PORT = int(os.getenv("LISTEN_PORT", "26141"))
 API_BASE = os.getenv("API_BASE", "http://127.0.0.1:5000")
 API_TIMEOUT = int(os.getenv("API_TIMEOUT", "120"))
 EVENTS_PER_SCORE = int(os.getenv("EVENTS_PER_SCORE", "128"))
+COLLECTING_LABELLED_DATA = bool(os.getenv("DATA_COLLECTION_SECRET"))
+LISTEN_HOST = "127.0.0.1" if COLLECTING_LABELLED_DATA else "0.0.0.0"
 
 
 def relay_headers():
@@ -64,8 +66,10 @@ async def handler(ws):
 
 
 async def main():
-    async with websockets.serve(handler, "0.0.0.0", LISTEN_PORT):
-        print(f"Listening on ws://localhost:{LISTEN_PORT}")
+    async with websockets.serve(handler, LISTEN_HOST, LISTEN_PORT):
+        print(f"Listening on ws://{LISTEN_HOST}:{LISTEN_PORT}")
+        if COLLECTING_LABELLED_DATA:
+            print("DATA_COLLECTION_SECRET is set: labels are trusted, so only local connections are accepted")
         await asyncio.Future()
 
 

@@ -26,7 +26,9 @@ asks the backend to score the capture every 128 events and when the
 connection closes. If the backend sets `GUARD_SHARED_SECRET`, set the same
 value in this server's environment; it is sent with every call. Set
 `DATA_COLLECTION_SECRET` only on a relay used to collect labelled data, so the
-backend keeps the labels its captures carry.
+backend keeps the labels its captures carry. Such a relay listens on
+`127.0.0.1` only; never expose it to live visitors (for example through a
+tunnel), as it vouches for every label it forwards.
 Set it up in its own virtual environment in this folder. The
 [root README](../README.md#python-environments) explains both options in full,
 including how to install uv and how to activate in each shell.

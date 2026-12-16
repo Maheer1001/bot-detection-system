@@ -640,7 +640,8 @@ def grant_unscored_trust(guard_session_id):
                     FROM sessionidrelation
                     WHERE child_session_id = %s
                 )
-                  AND trust_score IS NULL;
+                  AND trust_score IS NULL
+                  AND capture_id IS NOT NULL;
                 """,
                 (guard_session_id,)
             )

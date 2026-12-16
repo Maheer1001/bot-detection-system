@@ -21,7 +21,7 @@ def load_mouse_sessions(conn):
             """
             SELECT s.session_id, u.author_type, COALESCE(s.capture_id, s.run_id, s.session_id) AS grp
             FROM sessions s JOIN users u ON u.user_id = s.author_id
-            WHERE s.modality = 'mouse';
+            WHERE s.modality = 'mouse' AND s.source <> 'live';
             """
         )
         session_info = { session_id: (1.0 if author_type == "human" else 0.0, group_id) for session_id, author_type, group_id in cursor.fetchall() }
@@ -54,7 +54,7 @@ def load_keystroke_sessions(conn):
             SELECT s.session_id, u.author_type,
                 CASE WHEN u.author_type = 'human' THEN s.author_id ELSE COALESCE(s.capture_id, s.session_id) END AS grp
             FROM sessions s JOIN users u ON u.user_id = s.author_id
-            WHERE s.modality = 'keystroke';
+            WHERE s.modality = 'keystroke' AND s.source <> 'live';
             """
         )
         # maps session_id to (1.0 if human || 0.0 if bot, group_id)

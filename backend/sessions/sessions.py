@@ -19,6 +19,25 @@ blp = Blueprint(
 )
 
 
+LABEL_FIELDS = (
+    "source", "author_id", "user_id", "author_type", "bot_category", "bot_name", "bot_model",
+    "handedness", "age_years", "gender", "nationality", "split_origin", "automation_method", "run_id",
+)
+
+
+def is_data_collection_request():
+    """Whether the request carries DATA_COLLECTION_SECRET in X-Data-Collection-Secret, so its labels can be kept."""
+    expected = os.getenv("DATA_COLLECTION_SECRET")
+    sent = request.headers.get("X-Data-Collection-Secret", "")
+    return bool(expected) and hmac.compare_digest(sent, expected)
+
+
+def live_capture_meta(meta):
+    """The capture metadata a live visitor may set: device details only, with the labels fixed by the server."""
+    device_details = {key: value for key, value in meta.items() if key not in LABEL_FIELDS}
+    return {**device_details, "source": "live", "author_id": "live", "author_type": "human"}
+
+
 def require_relay_secret():
     """Refuse the request unless it carries GUARD_SHARED_SECRET in X-Guard-Secret, when that secret is set."""
     expected = os.getenv("GUARD_SHARED_SECRET")
@@ -111,7 +130,7 @@ class StartSession(MethodView):
     def post(self):
         require_relay_secret()
         meta = request.get_json(silent=True) or {}
-        capture_id = create_capture(meta)
+        capture_id = create_capture(meta if is_data_collection_request() else live_capture_meta(meta))
         guard_session_id = as_guard_session_id(meta.get("guard_session_id"), os.getenv("GUARD_SESSION_SECRET") or None)
         if guard_session_id is not None:
             link_capture_to_guard_session(capture_id, guard_session_id)

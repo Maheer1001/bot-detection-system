@@ -541,7 +541,8 @@ def link_capture_to_guard_session(capture_id, guard_session_id):
                     SELECT root_session_id
                     FROM sessionidrelation
                     WHERE child_session_id = %s
-                );
+                )
+                  AND capture_id IS NULL;
                 """,
                 (capture_id, int(time.time() * 1000), guard_session_id)
             )

@@ -34,8 +34,8 @@ Each part is set up separately. See its README:
   covers the Node helper the backend runs to draw each challenge, what it
   prints, its libraries and licences.
 - **Website guard**: [website_guard/README.md](website_guard/README.md) covers
-  running the guard, its config and signing secret, its caveats, the
-  Cloudflare tunnels and its control flow.
+  running the guard, its config and signing secret, its caveats and its
+  control flow.
 - **Scanner and Sauron**: [sauron/README.md](sauron/README.md) covers the
   scanner, setting up and running the websocket server and its tests, and
   loading the Sauron extension in Firefox.

@@ -42,32 +42,12 @@ did not sign. Without it the guard issues plain UUIDs and says so at startup.
 - Only supports HTTP/1.1
 - Does not support any transfer coding (e.g. chunked)
 - Does not support TLS
-- Previous 3 caveats can be resolved using Cloudflare tunnel
+- Previous 3 caveats can be resolved by running the guard behind a reverse
+  proxy that terminates TLS and speaks HTTP/1.1 to it
 - Only supports TCP
 - Requires entire body to be read by guard before forwarding body to client
 - Can only redirect to one origin server
 - Must restart guard after changes to the configuration
-
-## Cloudflare tunnel
-Start Cloudflare tunnels from hostnames of your own to
-- the websocket server: http://localhost:26141
-- the guard: http://localhost:8080
-
-This is used for the following reasons:
-- Can deploy guard reverse proxy and websocket servers anywhere without changing
-  any configurations
-- Don't need to port forward
-- No need for TLS support
-- Only need to implement HTTP/1.1
-- No need to support "chunked" encoding type
-
-The tunnel token is read from the environment (`CLOUDFLARE_TUNNEL_TOKEN`, see
-the root `.env.example`):
-```
-docker run cloudflare/cloudflared:latest tunnel   \
-    --no-autoupdate run                           \
-    --token "$CLOUDFLARE_TUNNEL_TOKEN"
-```
 
 ## Pseudocode
 ```

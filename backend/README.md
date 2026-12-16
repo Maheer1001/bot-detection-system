@@ -131,8 +131,7 @@ What the running backend needs besides this folder:
   `X-Data-Collection-Secret` keep their labels, and every other capture is
   stored as `source = 'live'` with the labels the visitor sent dropped.
 - **The scanner websocket.** `scanner.js` connects to `SCANNER_WS_URL`
-  (by default `ws://localhost:26141`), where `sauron/ws_sauron.py` listens,
-  directly or through a Cloudflare tunnel
+  (by default `ws://localhost:26141`), where `sauron/ws_sauron.py` listens
   (see [../sauron/README.md](../sauron/README.md)). While it is down no
   captures are made, so visits stay unscored.
 - **One worker process.** See [Captcha limitations](#captcha-limitations).

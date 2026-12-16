@@ -1,0 +1,50 @@
+.text-challenge {
+  width: min(300px, 100%);
+}
+
+.text-challenge__picture {
+  display: flex;
+  justify-content: center;
+}
+
+.text-challenge__picture img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 200 / 70;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 6px;
+  background: #fff;
+  user-select: none;
+}
+
+.text-challenge__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-h, #08060d);
+  background: var(--bg, #fff);
+}
+
+.rotate-challenge {
+  text-align: left;
+}
+
+.rotate-challenge [class*='iconBlock'] > svg:first-child {
+  display: none;
+}
+
+.rotate-challenge__message {
+  margin: 0;
+  min-height: 1.2em;
+  text-align: center;
+}
+
+.rotate-challenge[aria-busy='true'] > :first-child {
+  pointer-events: none;
+}

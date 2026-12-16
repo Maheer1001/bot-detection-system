@@ -1,0 +1,17 @@
+.click-challenge {
+  text-align: left;
+}
+
+.click-challenge [class*='iconBlock'] > svg:first-child {
+  display: none;
+}
+
+.click-challenge__message {
+  margin: 0;
+  min-height: 1.2em;
+  text-align: center;
+}
+
+.click-challenge[aria-busy='true'] > :first-child {
+  pointer-events: none;
+}

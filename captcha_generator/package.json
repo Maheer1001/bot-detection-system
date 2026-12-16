@@ -1,0 +1,22 @@
+{
+  "name": "captcha_generator",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Picture-making helper the Flask backend runs to generate captcha challenges and their solutions.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "generate": "node src/generate.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@seepine/captcha": "0.1.6",
+    "captcha.gif": "^1.0.11",
+    "svg-captcha": "^1.4.0"
+  },
+  "allowScripts": {
+    "@seepine/captcha": false
+  }
+}

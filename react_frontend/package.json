@@ -1,0 +1,40 @@
+{
+  "name": "react_frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "licenses": "node licenses/generate.mjs"
+  },
+  "dependencies": {
+    "@seepine/captcha": "^0.1.6",
+    "buffer": "^6.0.3",
+    "captcha.gif": "^1.0.11",
+    "go-captcha-react": "^1.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svg-captcha-browser": "^1.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.6",
+    "vite-plugin-node-polyfills": "^0.28.0"
+  },
+  "allowScripts": {
+    "@seepine/captcha": false
+  }
+}

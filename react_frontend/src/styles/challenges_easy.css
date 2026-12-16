@@ -1,0 +1,32 @@
+.maths-challenge {
+  width: min(240px, 100%);
+}
+
+.maths-challenge__picture {
+  display: flex;
+  justify-content: center;
+}
+
+.maths-challenge__picture img {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 200 / 72;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 6px;
+  background: #f1ede4;
+  user-select: none;
+}
+
+.maths-challenge__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border, #e5e4e7);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text-h, #08060d);
+  background: var(--bg, #fff);
+}

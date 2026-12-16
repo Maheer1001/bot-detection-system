@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Sauron",
+  "version": "1.0",
+
+  "description": "Watches everything you do.",
+
+  "icons": {
+    "48": "icons/sauron-48.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sauron@botbuster.local",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}

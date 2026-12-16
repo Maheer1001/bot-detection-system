@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+.venv/
+__pycache__/
+.env
+.vscode
+.DS_Store
+
+.azure
+
+backend/tests/test_merge_datasets.py

@@ -1,0 +1,16 @@
+import { loadSeepine } from '../seepine.js'
+import { toSlideSolution, toSlideView } from './slide_view.js'
+
+const PICTURE_SIZE = { width: 300, height: 220 }
+
+export const dragdropVariant = {
+  async create() {
+    const { library, assets } = await loadSeepine()
+    const { masterImage, tileImage, block } = await library.generateSlideCaptcha({
+      mode: 'drag',
+      resources: { backgrounds: assets.backgrounds, graphImages: assets.tiles },
+      options: { imageSize: PICTURE_SIZE },
+    })
+    return { view: toSlideView(block, masterImage, tileImage, PICTURE_SIZE), solution: toSlideSolution(block) }
+  },
+}

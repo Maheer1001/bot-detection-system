@@ -1,0 +1,5 @@
+# Installs every Python part of the project into one environment.
+# Each folder keeps its own list and its own .venv; freeze there, never here.
+-r backend/requirements.txt
+-r website_guard/requirements.txt
+-r sauron/requirements.txt

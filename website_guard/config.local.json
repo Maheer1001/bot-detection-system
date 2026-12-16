@@ -1,0 +1,33 @@
+{
+    "address": {
+        "host": "127.0.0.1",
+        "port": 8080
+    },
+    "origin_server": {
+        "host": "127.0.0.1",
+        "port": 8081,
+        "max_pool_size": 10
+    },
+    "database": {
+        "url": "http://127.0.0.1:5001",
+        "timeout": 120
+    },
+    "scanner": {
+        "path": "../sauron/scanner.js",
+        "ws_url": "ws://localhost:26141",
+        "source": "test_guard"
+    },
+    "captcha": {
+        "url": "http://localhost:5001/"
+    },
+    "cookies": {
+        "receipt": {
+            "keyname": "__Host-32262614_guard-receipt",
+            "ttl": 1800
+        },
+        "session_id": {
+            "keyname": "__Host-32262614_guard-session_id",
+            "ttl": 2419200
+        }
+    }
+}

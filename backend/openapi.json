@@ -1,0 +1,962 @@
+{
+  "paths": {
+    "/sessions/{capture_id}/events": {
+      "post": {
+        "responses": {
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "404": {
+            "description": "Specified session not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Request body invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The event was accepted for processing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventAccepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          }
+        },
+        "tags": [
+          "sessions"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "capture_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ]
+    },
+    "/sessions/{capture_id}": {
+      "get": {
+        "responses": {
+          "404": {
+            "description": "Specified session not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Current session state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "sessions"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "capture_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ]
+    },
+    "/sessions/": {
+      "post": {
+        "responses": {
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Session created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/sessions/{capture_id}/classify": {
+      "post": {
+        "responses": {
+          "503": {
+            "description": "ML models not loaded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Invalid guard secret.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Specified session not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error1"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Session classified successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Classification"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "sessions"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "capture_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ]
+    },
+    "/metrics/summary": {
+      "get": {
+        "responses": {
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error2"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Metrics summary successfully retrieved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsSummary"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "metrics"
+        ]
+      }
+    },
+    "/metrics/traffic": {
+      "get": {
+        "responses": {
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error2"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Traffic metrics successfully retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrafficMetrics"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "metrics"
+        ]
+      }
+    },
+    "/api/captcha/assignment": {
+      "get": {
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "summary": "The guard session's tier and whether the visit is trusted.",
+        "tags": [
+          "captcha"
+        ]
+      }
+    },
+    "/api/captcha/challenges": {
+      "post": {
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "summary": "A new challenge for the guard session's tier.",
+        "tags": [
+          "captcha"
+        ]
+      }
+    },
+    "/captcha/submit": {
+      "post": {
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "summary": "Mark an answer and redirect: back to the site after a pass, else to a new challenge.",
+        "tags": [
+          "captcha"
+        ]
+      }
+    },
+    "/captcha/continue": {
+      "post": {
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "summary": "Back to the site for a trusted visit, else back to the captcha page.",
+        "tags": [
+          "captcha"
+        ]
+      }
+    },
+    "/guard/kv": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "key",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "delete_now",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "200": {
+            "description": "Value retrieved from kvstore.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KvValueResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "guard"
+        ]
+      },
+      "put": {
+        "responses": {
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "200": {
+            "description": "Value stored in kvstore.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KvSet"
+              }
+            }
+          }
+        },
+        "tags": [
+          "guard"
+        ]
+      }
+    },
+    "/guard/root-sessions/{root_session_id}/valid": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Root session trust status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RootSessionValidResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "guard"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "root_session_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "/guard/child-sessions/{child_session_id}/valid": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Child session trust and temporal status.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChildSessionValidResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "tags": [
+          "guard"
+        ]
+      },
+      "parameters": [
+        {
+          "in": "path",
+          "name": "child_session_id",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "/guard/sessions/link": {
+      "post": {
+        "responses": {
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "200": {
+            "description": "Child session linked to parent root session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RootSessionValidResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkSession"
+              }
+            }
+          }
+        },
+        "tags": [
+          "guard"
+        ]
+      }
+    },
+    "/guard/sessions/temporal": {
+      "put": {
+        "responses": {
+          "422": {
+            "$ref": "#/components/responses/UNPROCESSABLE_CONTENT"
+          },
+          "200": {
+            "description": "Temporal session ID updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/DEFAULT_ERROR"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemporalSessionUpdate"
+              }
+            }
+          }
+        },
+        "tags": [
+          "guard"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Browser Classification API",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "sessions",
+      "description": "Sessions management and telemetry"
+    },
+    {
+      "name": "metrics",
+      "description": "Human and bot traffic metrics."
+    },
+    {
+      "name": "captcha",
+      "description": "Captcha challenges: tier per guard session id, new challenges, and the answer form"
+    },
+    {
+      "name": "guard",
+      "description": "Guard session and key-value helpers"
+    }
+  ],
+  "openapi": "3.2.0",
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "Error code"
+          },
+          "status": {
+            "type": "string",
+            "description": "Error name"
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message"
+          },
+          "errors": {
+            "type": "object",
+            "description": "Errors",
+            "additionalProperties": {}
+          }
+        },
+        "additionalProperties": false
+      },
+      "PaginationMetadata": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "Total number of items."
+          },
+          "total_pages": {
+            "type": "integer",
+            "description": "Total number of pages."
+          },
+          "first_page": {
+            "type": "integer",
+            "description": "First available page number."
+          },
+          "last_page": {
+            "type": "integer",
+            "description": "Last available page number."
+          },
+          "page": {
+            "type": "integer",
+            "description": "Current page number."
+          },
+          "previous_page": {
+            "type": "integer",
+            "description": "Previous page number."
+          },
+          "next_page": {
+            "type": "integer",
+            "description": "Next page number."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "description": "The type of browser or interaction event."
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The time at which the event occurred."
+          },
+          "fingerprint": {
+            "type": "object",
+            "description": "Flexible browser fingerprint attributes associated with the event.",
+            "additionalProperties": {}
+          },
+          "data": {
+            "type": "object",
+            "description": "Event-specific data.",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "data",
+          "event_type",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      },
+      "Error1": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "EventAccepted": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier assigned to the accepted event."
+          },
+          "status": {
+            "type": "string",
+            "description": "Event acceptance status."
+          }
+        },
+        "required": [
+          "event_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current status of the session"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fingerprint": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        },
+        "required": [
+          "created_at",
+          "session_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "Classification": {
+        "type": "object",
+        "properties": {
+          "classification": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "p_human": {
+            "type": "number"
+          },
+          "p_mouse": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p_keystroke": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "recommended_tier": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "classification",
+          "confidence",
+          "p_human",
+          "recommended_tier"
+        ],
+        "additionalProperties": false
+      },
+      "Error2": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "MetricsSummary": {
+        "type": "object",
+        "properties": {
+          "total_sessions": {
+            "type": "integer"
+          },
+          "total_classifications": {
+            "type": "integer"
+          },
+          "human_traffic": {
+            "type": "integer"
+          },
+          "bot_traffic": {
+            "type": "integer"
+          },
+          "ai_traffic": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ai_traffic",
+          "bot_traffic",
+          "human_traffic",
+          "total_classifications",
+          "total_sessions"
+        ],
+        "additionalProperties": false
+      },
+      "TrafficDataPoint": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "human": {
+            "type": "integer"
+          },
+          "bot": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bot",
+          "human",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      },
+      "TrafficMetrics": {
+        "type": "object",
+        "properties": {
+          "interval": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrafficDataPoint"
+            }
+          }
+        },
+        "required": [
+          "data",
+          "interval"
+        ],
+        "additionalProperties": false
+      },
+      "KvValueResponse": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "KvSet": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expires_at",
+          "key",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "StatusResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "RootSessionValidResponse": {
+        "type": "object",
+        "properties": {
+          "is_trusted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_trusted"
+        ],
+        "additionalProperties": false
+      },
+      "ChildSessionValidResponse": {
+        "type": "object",
+        "properties": {
+          "is_trusted": {
+            "type": "boolean"
+          },
+          "is_temp": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "is_temp",
+          "is_trusted"
+        ],
+        "additionalProperties": false
+      },
+      "LinkSession": {
+        "type": "object",
+        "properties": {
+          "parent_session_id": {
+            "type": "string"
+          },
+          "child_session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "child_session_id",
+          "parent_session_id"
+        ],
+        "additionalProperties": false
+      },
+      "TemporalSessionUpdate": {
+        "type": "object",
+        "properties": {
+          "temp_session_id": {
+            "type": "string"
+          },
+          "new_session_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_session_id",
+          "temp_session_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "responses": {
+      "UNPROCESSABLE_CONTENT": {
+        "description": "Unprocessable Content",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "DEFAULT_ERROR": {
+        "description": "Default error response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

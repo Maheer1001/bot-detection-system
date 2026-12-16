@@ -17,6 +17,13 @@ blp = Blueprint(
     description="Sessions management and telemetry"
 )
 
+
+def require_relay_secret():
+    """Refuse the request unless it carries GUARD_SHARED_SECRET in X-Guard-Secret, when that secret is set."""
+    expected = os.getenv("GUARD_SHARED_SECRET")
+    if expected and not hmac.compare_digest(request.headers.get("X-Guard-Secret", ""), expected):
+        abort(403, code="FORBIDDEN", message="Invalid guard secret.")
+
 @blp.route("/<uuid:capture_id>/events")
 class SessionEvents(MethodView):
 
@@ -32,11 +39,17 @@ class SessionEvents(MethodView):
         description="Request body invalid."
     )
     @blp.alt_response(
+        403,
+        schema=ErrorSchema,
+        description="Invalid guard secret."
+    )
+    @blp.alt_response(
         404,
         schema=ErrorSchema,
         description="Specified session not found."
     )
     def post(self, event_data, capture_id):
+        require_relay_secret()
         try:
             ingest_event(str(capture_id), event_data["event_type"], event_data["data"])
         except ValueError as e:
@@ -85,11 +98,17 @@ class StartSession(MethodView):
         description="Session created successfully."
     )
     @blp.alt_response(
+        403,
+        schema=ErrorSchema,
+        description="Invalid guard secret."
+    )
+    @blp.alt_response(
         500,
         schema=ErrorSchema,
         description="Internal server error."
     )
     def post(self):
+        require_relay_secret()
         meta = request.get_json(silent=True) or {}
         capture_id = create_capture(meta)
         guard_session_id = meta.get("guard_session_id")
@@ -126,11 +145,7 @@ class ClassifySession(MethodView):
         description="ML models not loaded"
     )
     def post(self, capture_id):
-        expected = os.getenv("GUARD_SHARED_SECRET")
-        if expected:
-            sent = request.headers.get("X-Guard-Secret", "")
-            if not hmac.compare_digest(sent, expected):
-                abort(403, code="FORBIDDEN", message="Invalid guard secret.")
+        require_relay_secret()
 
         bundle = current_app.extensions.get("ml_models")
         if bundle is None:

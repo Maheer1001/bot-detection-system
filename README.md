@@ -71,6 +71,30 @@ flowchart LR
   check against the picture library's own), 8 for the guard, 5 for ws_sauron
   and 7 for the picture helper.
 
+## Try it
+
+### The captcha page, in a minute
+
+The frontend's local mode generates and checks challenges in the browser, so
+it needs no backend or database:
+
+```bash
+cd react_frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173/?tier=easy> (or `medium`, `hard`). **New
+challenge** switches to the tier's other puzzle type.
+
+### The whole system
+
+Copy `.env.example` to `.env` and set the database settings (see
+[Configuration](#configuration)), set up each part as its README describes
+([Setting up each part](#setting-up-each-part)), then
+`python scripts/start_local_e2e.py --origin-dir <folder>` starts the backend,
+ws_sauron and the guard in front of a static site served from that folder.
+
 ## Repository layout
 
 | Folder | What it is | Docs |
@@ -115,7 +139,7 @@ each one:
 
 `.env` is gitignored; never commit real values.
 
-## Getting started
+## Setting up each part
 
 Each part is set up separately. See its README:
 

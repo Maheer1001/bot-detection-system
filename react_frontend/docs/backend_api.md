@@ -164,7 +164,7 @@ What the backend does:
 
 | Case | Response |
 | --- | --- |
-| Correct answer, decision "back to the site" | Pass cookie `__Host-32262614_captcha-pass` (HttpOnly, SameSite=Lax, Path=/, Secure), `303` to the URI the guard stored for the visit on `RETURN_URL`'s site, else to `RETURN_URL` (never a URL from the request) |
+| Correct answer, decision "back to the site" | Pass cookie `__Host-botbuster_captcha-pass` (HttpOnly, SameSite=Lax, Path=/, Secure), `303` to the URI the guard stored for the visit on `RETURN_URL`'s site, else to `RETURN_URL` (never a URL from the request) |
 | Correct answer, decision "another captcha" | `303` to `/?session_id=<token>` |
 | Wrong answer, or a `variant` or `answer` that does not fit the challenge | `303` to `/?session_id=<token>` |
 | Unknown, expired (after 120 s) or used-up (3 attempts, or already passed) challenge | `303` to `/?session_id=<token>` |

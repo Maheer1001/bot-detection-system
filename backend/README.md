@@ -208,7 +208,7 @@ browser ──POST /captcha/submit──► Flask marks the answer
    to `/?session_id=R`, where `R` is the guard's temporary session id (a
    UUID, or a signed id when `GUARD_SESSION_SECRET` is set). Flask serves the built
    captcha page there, and links `R` to the visitor's captcha session id (the
-   `__Host-32262614_captcha-session_id` cookie) in the database: a
+   `__Host-botbuster_captcha-session_id` cookie) in the database: a
    `RootSessionID` row for the captcha session, and `R` as its child in
    `SessionIDRelation` (Docs/Infra.md). The page carries the scanner
    (`../sauron/scanner.js`, inlined before `</body>` with `R` filled in), which
@@ -330,12 +330,12 @@ otherwise. Browsers accept `Secure` cookies over plain HTTP only from
 
 | Cookie | Set by | What it is |
 | --- | --- | --- |
-| `__Host-32262614_captcha-session_id` | the page (`captcha/page.py`), when the visitor has no valid one | The captcha's own long-lived id for the visitor (43 URL-safe characters, 30 days, HttpOnly, SameSite=Lax), the root session that guard sessions will be linked to |
-| `__Host-32262614_captcha-pass` | `/captcha/submit` after a pass | The signed pass described below (10 minutes, HttpOnly, SameSite=Lax) |
+| `__Host-botbuster_captcha-session_id` | the page (`captcha/page.py`), when the visitor has no valid one | The captcha's own long-lived id for the visitor (43 URL-safe characters, 30 days, HttpOnly, SameSite=Lax), the root session that guard sessions will be linked to |
+| `__Host-botbuster_captcha-pass` | `/captcha/submit` after a pass | The signed pass described below (10 minutes, HttpOnly, SameSite=Lax) |
 
 ### Pass cookie
 
-`__Host-32262614_captcha-pass=v1.<payload>.<signature>`: `<payload>` is base64url JSON
+`__Host-botbuster_captcha-pass=v1.<payload>.<signature>`: `<payload>` is base64url JSON
 `{ guardSessionId, tier, variant, issuedAt, expiresAt }` (Unix seconds, valid for 10
 minutes) and `<signature>` is the base64url HMAC-SHA256 of `v1.<payload>`
 under `CAPTCHA_COOKIE_SECRET`. `verify_pass_cookie` in

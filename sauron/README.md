@@ -1,13 +1,4 @@
 # Sauron
-## Cloudflare tunnel
-To reach the websocket server from other machines, point a Cloudflare tunnel
-hostname of your own at `http://localhost:26141` and run the tunnel with its
-token from the environment (`CLOUDFLARE_TUNNEL_TOKEN`, see the root
-`.env.example`):
-```
-docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token "$CLOUDFLARE_TUNNEL_TOKEN"
-```
-
 ## Scanner
 `scanner.js` records mouse movement, presses and releases in the visitor's
 browser and sends them to the websocket server: `SCANNER_WS_URL` when the
@@ -28,7 +19,7 @@ value in this server's environment; it is sent with every call. Set
 `DATA_COLLECTION_SECRET` only on a relay used to collect labelled data, so the
 backend keeps the labels its captures carry. Such a relay listens on
 `127.0.0.1` only; never expose it to live visitors (for example through a
-tunnel), as it vouches for every label it forwards.
+proxy), as it vouches for every label it forwards.
 Set it up in its own virtual environment in this folder. The
 [root README](../README.md#python-environments) explains both options in full,
 including how to install uv and how to activate in each shell.

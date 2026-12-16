@@ -20,11 +20,11 @@
     }, 
     "cookies": {
         "receipt": {
-            "keyname": "__Host-32262614_guard-receipt",
+            "keyname": "__Host-botbuster_guard-receipt",
             "ttl": 1800
         },
         "session_id": {
-            "keyname": "__Host-32262614_guard-session_id",
+            "keyname": "__Host-botbuster_guard-session_id",
             "ttl": 2419200
         }
     }

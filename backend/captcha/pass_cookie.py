@@ -8,7 +8,7 @@ import json
 import time
 from typing import Any
 
-PASS_COOKIE_NAME = "__Host-32262614_captcha-pass"
+PASS_COOKIE_NAME = "__Host-botbuster_captcha-pass"
 PASS_COOKIE_MAX_AGE_SECONDS = 10 * 60
 FORMAT_VERSION = "v1"
 

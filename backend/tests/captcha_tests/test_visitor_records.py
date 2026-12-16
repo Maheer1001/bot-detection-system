@@ -165,6 +165,20 @@ def test_a_visit_the_model_has_not_scored_goes_back_to_the_site(tmp_path):
     assert response.headers["Location"] == back_to_site()
 
 
+def test_an_unscored_visit_without_a_scanner_capture_is_not_trusted_after_a_pass(tmp_path):
+    app, records = app_with(tmp_path)
+    client = app.test_client()
+    submit_answer(client, request_challenge(client).get_json(), RIGHT_ANSWER)
+    assert records.granted == []
+
+
+def test_an_unscored_visit_with_a_scanner_capture_is_trusted_until_scored(tmp_path):
+    app, records = app_with(tmp_path, captures={GUARD_SESSION_ID: "capture-1"})
+    client = app.test_client()
+    submit_answer(client, request_challenge(client).get_json(), RIGHT_ANSWER)
+    assert records.granted == [GUARD_SESSION_ID]
+
+
 @pytest.mark.parametrize(
     "trusted, expected",
     [(True, NextStep.RETURN_TO_SITE), (None, NextStep.RETURN_TO_SITE), (False, NextStep.ANOTHER_CAPTCHA)],
